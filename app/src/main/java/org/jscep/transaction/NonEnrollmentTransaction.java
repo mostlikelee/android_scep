@@ -22,9 +22,9 @@
  */
 package org.jscep.transaction;
 
-import org.spongycastle.asn1.ASN1Encodable;
-import org.spongycastle.asn1.cms.IssuerAndSerialNumber;
-import org.spongycastle.cms.CMSSignedData;
+import org.bouncycastle.asn1.ASN1Encodable;
+import org.bouncycastle.asn1.cms.IssuerAndSerialNumber;
+import org.bouncycastle.cms.CMSSignedData;
 import org.jscep.message.CertRep;
 import org.jscep.message.GetCert;
 import org.jscep.message.GetCrl;

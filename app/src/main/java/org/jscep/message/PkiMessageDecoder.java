@@ -34,24 +34,24 @@ import java.security.cert.X509Certificate;
 import java.util.Collection;
 import java.util.Hashtable;
 
-import org.spongycastle.asn1.DERObjectIdentifier;
-import org.spongycastle.asn1.DEROctetString;
-import org.spongycastle.asn1.DERPrintableString;
-import org.spongycastle.asn1.cms.Attribute;
-import org.spongycastle.asn1.cms.IssuerAndSerialNumber;
-import org.spongycastle.cert.X509CertificateHolder;
-import org.spongycastle.cms.CMSEnvelopedData;
-import org.spongycastle.cms.CMSException;
-import org.spongycastle.cms.CMSProcessable;
-import org.spongycastle.cms.CMSSignedData;
-import org.spongycastle.cms.SignerInformation;
-import org.spongycastle.cms.SignerInformationStore;
-import org.spongycastle.cms.SignerInformationVerifier;
-import org.spongycastle.cms.jcajce.JcaSignerId;
-import org.spongycastle.cms.jcajce.JcaSimpleSignerInfoVerifierBuilder;
-import org.spongycastle.pkcs.PKCS10CertificationRequest;
-import org.spongycastle.util.Store;
-import org.spongycastle.util.StoreException;
+import org.bouncycastle.asn1.ASN1ObjectIdentifier;
+import org.bouncycastle.asn1.DEROctetString;
+import org.bouncycastle.asn1.DERPrintableString;
+import org.bouncycastle.asn1.cms.Attribute;
+import org.bouncycastle.asn1.cms.IssuerAndSerialNumber;
+import org.bouncycastle.cert.X509CertificateHolder;
+import org.bouncycastle.cms.CMSEnvelopedData;
+import org.bouncycastle.cms.CMSException;
+import org.bouncycastle.cms.CMSProcessable;
+import org.bouncycastle.cms.CMSSignedData;
+import org.bouncycastle.cms.SignerInformation;
+import org.bouncycastle.cms.SignerInformationStore;
+import org.bouncycastle.cms.SignerInformationVerifier;
+import org.bouncycastle.cms.jcajce.JcaSignerId;
+import org.bouncycastle.cms.jcajce.JcaSimpleSignerInfoVerifierBuilder;
+import org.bouncycastle.pkcs.PKCS10CertificationRequest;
+import org.bouncycastle.util.Store;
+import org.bouncycastle.util.StoreException;
 import org.jscep.asn1.IssuerAndSubject;
 import org.jscep.asn1.ScepObjectIdentifier;
 import org.jscep.transaction.FailInfo;
@@ -107,7 +107,7 @@ public final class PkiMessageDecoder {
 			LOGGER.warn("Unable to verify message because the signedData contained no certificates.");
 		}
 
-		Hashtable<DERObjectIdentifier, Attribute> attrTable = signerInfo
+		Hashtable<ASN1ObjectIdentifier, Attribute> attrTable = signerInfo
 				.getSignedAttributes().toHashtable();
 
 		MessageType messageType = toMessageType(attrTable
@@ -177,8 +177,8 @@ public final class PkiMessageDecoder {
 		return pkiMessage;
 	}
 
-	private DERObjectIdentifier toOid(ScepObjectIdentifier oid) {
-		return new DERObjectIdentifier(oid.id());
+	private ASN1ObjectIdentifier toOid(ScepObjectIdentifier oid) {
+		return new ASN1ObjectIdentifier(oid.id());
 	}
 
 	private CMSEnvelopedData getEnvelopedData(Object bytes)

@@ -33,8 +33,8 @@ import java.security.cert.X509Certificate;
 import java.util.Collection;
 import java.util.Collections;
 
-import org.spongycastle.cms.CMSException;
-import org.spongycastle.cms.CMSSignedData;
+import org.bouncycastle.cms.CMSException;
+import org.bouncycastle.cms.CMSSignedData;
 import org.jscep.util.CertStoreUtils;
 
 /**

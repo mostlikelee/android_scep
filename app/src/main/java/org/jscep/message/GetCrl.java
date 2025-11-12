@@ -21,7 +21,7 @@
  */
 package org.jscep.message;
 
-import org.spongycastle.asn1.cms.IssuerAndSerialNumber;
+import org.bouncycastle.asn1.cms.IssuerAndSerialNumber;
 import org.jscep.transaction.MessageType;
 import org.jscep.transaction.Nonce;
 import org.jscep.transaction.TransactionId;

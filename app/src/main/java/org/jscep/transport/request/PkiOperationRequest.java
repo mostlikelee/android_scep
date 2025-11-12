@@ -24,8 +24,8 @@ package org.jscep.transport.request;
 
 import java.io.IOException;
 
-import org.spongycastle.cms.CMSSignedData;
-import org.spongycastle.util.encoders.Base64;
+import org.bouncycastle.cms.CMSSignedData;
+import org.bouncycastle.util.encoders.Base64;
 
 /**
  * The <tt>PkiOperationRequest</tt> class may represent a <tt>PKCSReq</tt>,

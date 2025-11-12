@@ -10,7 +10,7 @@ import java.util.Collection;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.spongycastle.x509.X509CertStoreSelector;
+import org.bouncycastle.x509.X509CertStoreSelector;
 
 import android.util.Log;
 
