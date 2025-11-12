@@ -12,7 +12,7 @@
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="73dp"
-        android:onClick="GenKey"
+        android:onClick="genKey"
         android:text="Enroll"
         android:textColor="@android:color/white" />
 
